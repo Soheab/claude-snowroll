@@ -12,7 +12,9 @@ claude-snowroll isn't in the Chrome Web Store, so you load it into your browser 
 
 ### 1. Get the files
 
-You need a copy of this project on your computer, as a normal folder. Either way below works.
+You need a copy of the extension on your computer, as a normal folder. Any of these works.
+
+**From the Releases page** (easiest): go to [Releases](https://github.com/Soheab/claude-snowroll/releases/latest) and download `claude-snowroll-<version>.zip` from the Assets list. Unzip it and you'll get a folder called `claude-snowroll` with just the extension in it.
 
 **With Git**, if you have it:
 
@@ -22,7 +24,7 @@ git clone https://github.com/Soheab/claude-snowroll.git
 
 This makes a folder called `claude-snowroll` wherever you ran the command.
 
-**Without Git:** on the repository page, click the green **Code** button, then **Download ZIP**. Unzip it. You'll get a folder called `claude-snowroll-main`. You can rename it to `claude-snowroll` if you like; the name doesn't matter.
+**Straight from the code:** on the repository page, click the green **Code** button, then **Download ZIP**. Unzip it. You'll get a folder called `claude-snowroll-main`. You can rename it to `claude-snowroll` if you like; the name doesn't matter.
 
 Either way, put that folder somewhere it can stay, like your Documents. Chrome loads the extension straight from it, so if you move or delete the folder later, claude-snowroll stops working.
 
@@ -54,7 +56,7 @@ Go to claude.ai and open a new chat. If there's no snow, check that the snowflak
 
 ### Updating
 
-When you get a newer version (`git pull`, or a fresh download unzipped over the old folder), go back to `chrome://extensions` and click the round reload arrow on claude-snowroll's card. Then refresh any claude.ai tabs you have open.
+New versions are listed on the [Releases](https://github.com/Soheab/claude-snowroll/releases) page. When you get one (`git pull`, or a fresh download unzipped over the old folder), go back to `chrome://extensions` and click the round reload arrow on claude-snowroll's card. Then refresh any claude.ai tabs you have open.
 
 ![The reload arrow on claude-snowroll's card](docs/install-3.png)
 
@@ -157,3 +159,7 @@ So claude-snowroll itself doesn't need a connection. claude.ai does, of course: 
 ## Disclaimer
 
 claude-snowroll is provided as it is, with no warranty of any kind. Use it at your own risk. I'm not responsible for any damage, data loss or other problems that come from installing or using it, including anything that happens if claude.ai changes and the extension stops working as described.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
