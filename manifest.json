@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Snowroll for Claude",
+  "version": "2.1.0",
+  "description": "Unofficial. Tune the snow built into claude.ai: how much the snowball collects, pile height, build-up speed and flakes.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Snowroll", "default_popup": "popup.html" },
+  "content_scripts": [
+    { "matches": ["https://claude.ai/*"], "js": ["hook.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://claude.ai/*"], "js": ["settings.js", "bridge.js"], "run_at": "document_start" }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>Snowroll</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="titlebar">
+  <img src="icons/48.png" alt="" width="20" height="20">
+  <h1>Snowroll</h1>
+  <label class="toggle"><span>Use my settings</span><input type="checkbox" role="switch" data-key="enabled"></label>
+</header>
+<p class="infobar" id="notice" role="status" hidden></p>
+<main>
+  <section aria-labelledby="h-ball">
+    <h2 id="h-ball">Snowball</h2>
+    <div class="card">
+      <div class="row"><label for="collect">Collects per roll</label><output for="collect"></output><input type="range" id="collect" data-key="collect" step="10" data-unit="%"></div>
+      <div class="row"><label for="startSize">Starting size</label><output for="startSize"></output><input type="range" id="startSize" data-key="startSize" step="10" data-unit="%"></div>
+      <div class="row"><label for="maxBall">Biggest size</label><output for="maxBall"></output><input type="range" id="maxBall" data-key="maxBall" step="5" data-unit=" px"></div>
+      <label class="line"><span>Falls apart at its biggest</span><input type="checkbox" role="switch" data-key="fallApart"></label>
+    </div>
+  </section>
+  <section aria-labelledby="h-pile">
+    <h2 id="h-pile">Pile</h2>
+    <div class="card">
+      <div class="row"><label for="height">Height</label><output for="height"></output><input type="range" id="height" data-key="height" step="10" data-unit="%"></div>
+      <div class="row"><label for="buildSpeed">Build-up speed</label><output for="buildSpeed"></output><input type="range" id="buildSpeed" data-key="buildSpeed" step="0.5" data-unit="×"></div>
+      <div class="row"><label for="ground">Snow on the ground</label><output for="ground"></output><input type="range" id="ground" data-key="ground" step="4" data-unit=" px" data-zero="Off"></div>
+      <label class="line"><span>Heavier snow builds it faster</span><input type="checkbox" role="switch" data-key="linkFlakes"></label>
+      <label class="line"><span>Undo snow with Ctrl+Z</span><input type="checkbox" role="switch" data-key="undo"></label>
+      <div class="buttons">
+        <button type="button" class="accent" data-action="fill">Fill now</button>
+        <button type="button" data-action="clear">Clear</button>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="h-flakes">
+    <h2 id="h-flakes">Falling snow</h2>
+    <div class="card">
+      <div class="row"><label for="flakes">Amount</label><output for="flakes"></output><input type="range" id="flakes" data-key="flakes" step="10" data-unit="%"></div>
+      <div class="row"><label for="flakeSpeed">Speed</label><output for="flakeSpeed"></output><input type="range" id="flakeSpeed" data-key="flakeSpeed" step="10" data-unit="%"></div>
+      <div class="row"><label for="flakeSize">Size</label><output for="flakeSize"></output><input type="range" id="flakeSize" data-key="flakeSize" step="10" data-unit="%"></div>
+    </div>
+  </section>
+</main>
+<script src="settings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

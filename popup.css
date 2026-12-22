@@ -1,0 +1,177 @@
+/* Windows 11 look: Mica-like backdrop, Settings-style cards, Fluent toggles and sliders. */
+:root {
+  color-scheme: light dark;
+  --backdrop: light-dark(#f3f3f3, #202020);
+  --card: light-dark(#fbfbfb, #2b2b2b);
+  --card-hover: light-dark(#f6f6f6, #323232);
+  --stroke: light-dark(#e5e5e5, #1d1d1d);
+  --divider: light-dark(#ebebeb, #383838);
+  --control: light-dark(#ffffff, #373737);
+  --control-hover: light-dark(#f9f9f9, #3c3c3c);
+  --control-stroke: light-dark(#d6d6d6, #464646);
+  --control-stroke-bottom: light-dark(#bcbcbc, #3a3a3a);
+  --text: light-dark(#1a1a1a, #ffffff);
+  --muted: light-dark(#5f5f5f, #c5c5c5);
+  --track: light-dark(#8a8a8a, #9a9a9a);
+  --accent: light-dark(#005fb8, #60cdff);
+  --accent-hover: light-dark(#196ebf, #5ab9e8);
+  --on-accent: light-dark(#ffffff, #000000);
+  --info: light-dark(#f6f6f6, #2e2e2e);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  width: 360px;
+  padding-bottom: 12px;
+  background: var(--backdrop);
+  color: var(--text);
+  font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; border-radius: 4px; }
+
+/* ---- title bar ---- */
+.titlebar { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
+.titlebar img { flex: none; }
+h1 { flex: 1; margin: 0; font: 600 14px/1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+.toggle { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+
+/* ---- sections and cards ---- */
+main { padding: 0 12px; }
+h2 { margin: 14px 4px 6px; font-size: 13px; font-weight: 600; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.card > * + * { border-top: 1px solid var(--divider); }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  column-gap: 6px;
+  padding: 10px 14px 6px;
+}
+.row output { min-width: 44px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row input { grid-column: 1 / -1; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; }
+.line:hover { background: var(--card-hover); }
+.card > .line:last-child { border-radius: 0 0 7px 7px; }
+
+/* ---- toggle switch ---- */
+input[role="switch"] {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--track);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+input[role="switch"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--muted);
+  transform: translateY(-50%);
+  transition: left 0.15s ease, width 0.1s, height 0.1s, background 0.15s;
+}
+input[role="switch"]:hover::before { width: 14px; height: 14px; }
+input[role="switch"]:checked { background: var(--accent); border-color: var(--accent); }
+input[role="switch"]:checked::before { left: calc(100% - 17px); background: var(--on-accent); }
+input[role="switch"]:checked:hover { background: var(--accent-hover); }
+input[role="switch"]:checked:hover::before { left: calc(100% - 18px); }
+input[role="switch"]:focus-visible { outline-offset: 2px; border-radius: 10px; }
+
+/* ---- slider ---- */
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 2px 0 0;
+  background: transparent;
+  cursor: pointer;
+  --fill: 50%;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  border: 1px solid var(--control-stroke);
+  background: radial-gradient(circle, var(--accent) 0 5px, var(--control) 5.5px);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  transition: background 0.1s;
+}
+input[type="range"]:hover::-webkit-slider-thumb { background: radial-gradient(circle, var(--accent-hover) 0 6px, var(--control) 6.5px); }
+input[type="range"]:active::-webkit-slider-thumb { background: radial-gradient(circle, var(--accent) 0 4px, var(--control) 4.5px); }
+input[type="range"]:focus-visible { outline-offset: 0; }
+
+/* ---- buttons ---- */
+.buttons { display: flex; gap: 8px; padding: 12px 14px; }
+button {
+  font: inherit;
+  min-height: 32px;
+  padding: 4px 14px;
+  color: var(--text);
+  background: var(--control);
+  border: 1px solid var(--control-stroke);
+  border-bottom-color: var(--control-stroke-bottom);
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover { background: var(--control-hover); }
+button:active { color: var(--muted); }
+button.accent { color: var(--on-accent); background: var(--accent); border-color: transparent; }
+button.accent:hover { background: var(--accent-hover); }
+.buttons button { flex: 1; }
+
+/* Per-slider reset: always laid out, so showing it moves nothing. visibility: hidden also takes
+   it out of the tab order and the accessibility tree while it isn't needed. */
+.reset {
+  visibility: hidden;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  min-height: 0;
+  height: 22px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+}
+.reset.shown { visibility: visible; }
+.reset:hover { color: var(--text); background: var(--card-hover); }
+.reset svg { width: 14px; height: 14px; }
+
+/* ---- notice ---- */
+.infobar {
+  margin: 0 12px 4px;
+  padding: 10px 12px 10px 38px;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+  background: var(--info) no-repeat 12px 11px / 16px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23005fb8'/%3E%3Crect x='7.25' y='7' width='1.5' height='5' rx='.75' fill='white'/%3E%3Ccircle cx='8' cy='4.75' r='1' fill='white'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
