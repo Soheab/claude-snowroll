@@ -4,7 +4,7 @@ The new chat page on claude.ai has snow. It falls, it settles on top of the text
 
 | Claude's snow as it ships | With claude-snowroll, height at 1000% |
 |---|---|
-| ![Claude's normal snow: a thin pile on the text box](docs/before.png) | ![The same page with a tall pile of snow on the text box](docs/after.png) |
+| <img src="docs/before.png" alt="Claude's normal snow: a thin pile on the text box" width="420"> | <img src="docs/after.png" alt="The same page with a tall pile of snow on the text box" width="420"> |
 
 ## Installing it
 
@@ -34,13 +34,13 @@ The folder you want is the one that has `manifest.json` directly inside it, next
 
 Open `chrome://extensions` in the address bar (in Edge, `edge://extensions`). In the top right corner, switch on **Developer mode**. This only lets you load extensions from a folder; it doesn't change anything else.
 
-![The extensions page with the Developer mode switch turned on](docs/install-1.png)
+<img src="docs/install-1.png" alt="The extensions page with the Developer mode switch turned on" width="600">
 
 ### 3. Load the folder
 
 Click **Load unpacked**, which appears once Developer mode is on. Pick the `claude-snowroll` folder from step 1 and click **Select Folder**.
 
-![Clicking Load unpacked and choosing the claude-snowroll folder](docs/install-2.png)
+<img src="docs/install-2.png" alt="Clicking Load unpacked and choosing the claude-snowroll folder" width="600">
 
 claude-snowroll now shows up in your list of extensions.
 
@@ -48,7 +48,7 @@ claude-snowroll now shows up in your list of extensions.
 
 Click the puzzle-piece icon next to the address bar and pin claude-snowroll, so its icon stays in the toolbar where you can reach it.
 
-![Pinning claude-snowroll from the puzzle-piece menu](docs/install-4.png)
+<img src="docs/install-4.png" alt="Pinning claude-snowroll from the puzzle-piece menu" width="600">
 
 ### 5. Try it
 
@@ -58,13 +58,13 @@ Go to claude.ai and open a new chat. If there's no snow, check that the snowflak
 
 New versions are listed on the [Releases](https://github.com/Soheab/claude-snowroll/releases) page. When you get one (`git pull`, or a fresh download unzipped over the old folder), go back to `chrome://extensions` and click the round reload arrow on claude-snowroll's card. Then refresh any claude.ai tabs you have open.
 
-![The reload arrow on claude-snowroll's card](docs/install-3.png)
+<img src="docs/install-3.png" alt="The reload arrow on claude-snowroll's card" width="600">
 
 These pictures are simplified drawings of Chrome's pages, so yours may look a little different. The buttons are the same.
 
 ## The settings
 
-![The claude-snowroll settings window in dark mode](docs/popup-dark.png)
+<img src="docs/popup-dark.png" alt="The claude-snowroll settings window in dark mode" width="280">
 
 It follows your system's light or dark mode.
 
@@ -113,7 +113,7 @@ The desktop app has a strip of snow along the bottom of the window. The browser 
 
 | A snowball rolled along the ground | At 1000 px, with the text box kept clear |
 | --- | --- |
-| ![A snowball resting on the ground snow below the text box](docs/ground-ball.png) | ![Ground snow filling the screen around the text box](docs/ground-deep.png) |
+| <img src="docs/ground-ball.png" alt="A snowball resting on the ground snow below the text box" width="420"> | <img src="docs/ground-deep.png" alt="Ground snow filling the screen around the text box" width="420"> |
 
 - It fills up slowly as snow settles on it in small clumps. How fast depends on the flake amount and build-up speed, just like the pile on the text box. Deeper settings take longer, roughly a minute and a half for every 80 px.
 - Low settings give you rolling drifts. The higher you go, the flatter it gets, until at the top of the slider it fills the screen, apart from a gap below the text box and its buttons (see Keep the text box clear above).
