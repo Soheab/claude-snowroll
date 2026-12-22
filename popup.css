@@ -20,6 +20,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* Chrome caps popups at 600 px tall, so this scrolls; keep the scrollbar from adding sideways scroll. */
+html { overflow-x: hidden; scrollbar-width: thin; }
 
 body {
   margin: 0;
@@ -40,7 +42,7 @@ h1 { flex: 1; margin: 0; font: 600 14px/1 "Segoe UI Variable Display", "Segoe UI
 
 /* ---- sections and cards ---- */
 main { padding: 0 12px; }
-h2 { margin: 14px 4px 6px; font-size: 13px; font-weight: 600; }
+h2 { margin: 12px 4px 6px; font-size: 13px; font-weight: 600; }
 .card {
   background: var(--card);
   border: 1px solid var(--stroke);
@@ -51,14 +53,14 @@ h2 { margin: 14px 4px 6px; font-size: 13px; font-weight: 600; }
 
 .row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto auto auto;
   align-items: center;
-  column-gap: 6px;
-  padding: 10px 14px 6px;
+  column-gap: 2px;
+  padding: 8px 14px 4px;
 }
 .row output { min-width: 44px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 .row input { grid-column: 1 / -1; }
-.line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 0 14px; }
 .line:hover { background: var(--card-hover); }
 .card > .line:last-child { border-radius: 0 0 7px 7px; }
 
@@ -144,10 +146,8 @@ button.accent { color: var(--on-accent); background: var(--accent); border-color
 button.accent:hover { background: var(--accent-hover); }
 .buttons button { flex: 1; }
 
-/* Per-slider reset: always laid out, so showing it moves nothing. visibility: hidden also takes
-   it out of the tab order and the accessibility tree while it isn't needed. */
-.reset {
-  visibility: hidden;
+/* Small icon buttons on each slider row: randomise, and reset. */
+.icon {
   display: grid;
   place-items: center;
   width: 26px;
@@ -158,9 +158,21 @@ button.accent:hover { background: var(--accent-hover); }
   background: transparent;
   border: 0;
 }
+.icon:hover { color: var(--text); background: var(--card-hover); }
+.icon svg { width: 14px; height: 14px; }
+.dice { opacity: 0.6; }
+.row:hover .dice, .dice:focus-visible { opacity: 1; }
+/* Reset is always laid out, so showing it moves nothing. visibility: hidden also takes it out of
+   the tab order and the accessibility tree while it isn't needed. */
+.reset { visibility: hidden; }
 .reset.shown { visibility: visible; }
-.reset:hover { color: var(--text); background: var(--card-hover); }
-.reset svg { width: 14px; height: 14px; }
+.row output { margin-left: 4px; }
+
+.commands { display: flex; gap: 8px; padding: 0 12px 2px; }
+/* Stays focusable when there's nothing to reset, so pressing it never drops keyboard focus. */
+.commands button[aria-disabled="true"] { color: var(--muted); opacity: 0.55; cursor: default; }
+.commands button { display: inline-flex; align-items: center; gap: 8px; }
+.commands svg { width: 16px; height: 16px; }
 
 /* ---- notice ---- */
 .infobar {

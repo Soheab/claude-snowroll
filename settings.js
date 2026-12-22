@@ -10,7 +10,8 @@ var SnowSettings = (() => {
     height: 100, // % of the normal pile height
     buildSpeed: 1, // multiplier
     linkFlakes: true, // build-up speed also follows the amount of falling snow
-    ground: 0, // px of snow along the bottom of the window; 0 leaves Claude's own (none in the browser)
+    ground: 0, // px of claude-snowroll's own snow along the bottom of the page; 0 is off
+    clearBar: true, // deep ground snow stays below the text bar and the buttons under it
     flakes: 100, // %
     flakeSpeed: 100, // %
     flakeSize: 100, // %
@@ -22,7 +23,7 @@ var SnowSettings = (() => {
     maxBall: [15, 150],
     height: [10, 1000],
     buildSpeed: [0, 30],
-    ground: [0, 80],
+    ground: [0, 1000],
     flakes: [0, 500],
     flakeSpeed: [10, 500],
     flakeSize: [50, 300],

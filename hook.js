@@ -142,8 +142,10 @@
     bases.set(pile, { scale });
   }
 
-  // Claude keeps the mounds 20 px under `aboveBox`, the free space above the text bar. Above 100%
-  // we offer more room: up to the lowest button above the bar, or the top of the window, less a gap.
+  // Claude keeps the mounds 20 px under `aboveBox`. On claude.ai that is the top of its snow canvas,
+  // which runs behind the page header: normal mounds never get near it, but tall ones would. Above
+  // 100% we hold them under the lowest button or header above the bar instead (or the top of the
+  // window), less a gap. Claude's own limit still applies if it is the tighter one.
   const TOP_GAP = 8;
   const SIDE_GAP = 24;
   const BLOCKERS =
@@ -167,42 +169,28 @@
     return box.top - ceiling;
   }
 
-  function roomier(limits) {
+  function withinRoom(limits) {
     if (heightScale() <= 1 || !limits || typeof limits !== "object" || !Number.isFinite(limits.aboveBox)) return limits;
     const now = performance.now();
     if (now - room.at > 500) room = { at: now, value: measureRoom() }; // measuring forces a layout
-    if (!(room.value > limits.aboveBox)) return limits; // never less room than Claude allows
+    if (room.value === null) return limits;
+    // The thin layer sits under the mounds, so whatever it adds over its usual depth comes off too.
+    const free = Math.max(0, room.value - (driftScale() - 1) * DRIFT_PX);
+    if (!(free < limits.aboveBox)) return limits;
     const copy = Object.assign(Object.create(Object.getPrototypeOf(limits)), limits);
-    Object.defineProperty(copy, "aboveBox", { value: room.value, writable: true, enumerable: true, configurable: true });
+    Object.defineProperty(copy, "aboveBox", { value: free, writable: true, enumerable: true, configurable: true });
     return copy;
-  }
-
-  // ---- snow on the ground ----
-  // The desktop app piles snow along the bottom of the window; the browser leaves `groundDepth`
-  // empty. Claude's own value is kept underneath and comes back as soon as the setting is 0.
-  const groundOverride = () => (tuning?.ground > 0 ? tuning.ground : null);
-  function overrideGround(owner) {
-    let own = owner.groundDepth;
-    Object.defineProperty(owner, "groundDepth", {
-      configurable: true,
-      enumerable: true,
-      get: () => groundOverride() ?? own,
-      set: (value) => {
-        own = value;
-      },
-    });
   }
 
   watch("groundDepth", ["fitBox", "keepWithin", "grow", "dig"], (owner, proto) => {
     mounds = owner;
-    safely(() => overrideGround(owner));
     once(proto, () => {
       // Runs just before Claude checks how much room there is, so taller mounds still respect it.
       wrap(proto, "keepWithin", (original) => function (limits, ...rest) {
         mounds = this;
         safely(() => fitMounds(this.onBox));
-        const relaxed = safely(() => roomier(limits)) ?? limits;
-        return original.call(this, relaxed, ...rest);
+        const kept = safely(() => withinRoom(limits)) ?? limits;
+        return original.call(this, kept, ...rest);
       });
       wrap(proto, "grow", (original) => function (seconds, ...rest) {
         return original.call(this, tuning ? seconds * buildRate() : seconds, ...rest);
@@ -287,6 +275,7 @@
     balls.held = balls.pushed = balls.tug = undefined;
     balls.plops = [];
     balls.all = structuredClone(saved.balls);
+    seen.clear(); // these are copies, not balls that fell
     const stretch = drift.depth.length / saved.drift.depth.length;
     for (const ball of balls.all) ball.x *= stretch;
   }
@@ -327,6 +316,22 @@
 
   const running = () => sim !== null && performance.now() - lastStep < 2000;
 
+  // ---- snowballs dropping off the bar, for floor.js ----
+  // A ball that disappears while well above or below the bar has gone over the edge (one that breaks
+  // up does so on the bar). floor.js puts it on the floor: `along` is where across the bar, 0..1.
+  const widthOf = (mass) => 2 * Math.sqrt(mass / (1.6 * Math.PI));
+  let seen = new Map(); // ball -> where it was on the last step
+  function watchFalls({ balls, drift }) {
+    const now = new Map();
+    for (const ball of balls.all) now.set(ball, { x: ball.x, z: ball.z, mass: ball.mass });
+    for (const [ball, was] of seen) {
+      if (now.has(ball) || !(Math.abs(was.z) > 30) || !(was.mass > 1)) continue;
+      const detail = JSON.stringify({ along: was.x / drift.width, width: widthOf(was.mass), z: was.z });
+      document.dispatchEvent(new CustomEvent("snowroll:ball-fell", { detail }));
+    }
+    seen = now;
+  }
+
   watch("gathered", ["point", "canGrab", "grab", "step"], (owner, proto) => {
     sim = owner;
     once(proto, () => {
@@ -353,6 +358,12 @@
         } else if (stroke && now - stroke.last > 400) {
           safely(endStroke);
         }
+        return result;
+      });
+      wrap(proto, "step", (original) => function (...args) {
+        const result = original.apply(this, args);
+        if (tuning?.ground > 0) safely(() => watchFalls(this));
+        else seen.clear();
         return result;
       });
     });
@@ -399,6 +410,7 @@
     bank.clear();
     balls.held = balls.pushed = balls.tug = undefined;
     balls.all = [];
+    seen.clear();
     mounds?.onBox.stage.fill(0);
     mounds?.onBox.grow(0);
   }
@@ -411,12 +423,7 @@
     } catch {
       return;
     }
-    if (message.type === "tuning") {
-      const groundBefore = groundOverride();
-      tuning = message.tuning?.enabled ? message.tuning : null;
-      // Claude lays out the ground when the window changes size, so ask it to lay out again.
-      if (mounds && groundOverride() !== groundBefore) safely(() => dispatchEvent(new Event("resize")));
-    }
+    if (message.type === "tuning") tuning = message.tuning?.enabled ? message.tuning : null;
     if (sim && (message.type === "fill" || message.type === "clear")) {
       safely(() => {
         endStroke();
@@ -425,6 +432,15 @@
         else clear();
       });
     }
-    document.dispatchEvent(new CustomEvent("snowroll:from-page", { detail: JSON.stringify({ found: Boolean(sim) }) }));
+    // For troubleshooting: where Claude's snowballs are right now, in its own units.
+    const inspect =
+      message.type === "inspect" && sim
+        ? safely(() => ({
+            width: sim.drift.width,
+            tuning,
+            balls: sim.balls.all.map((b) => ({ x: b.x, z: b.z, mass: b.mass, keys: Object.keys(b) })),
+          }))
+        : undefined;
+    document.dispatchEvent(new CustomEvent("snowroll:from-page", { detail: JSON.stringify({ found: Boolean(sim), inspect }) }));
   });
 })();
