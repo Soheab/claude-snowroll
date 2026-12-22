@@ -115,7 +115,9 @@
       bottom = Math.max(bottom, r.bottom);
     }
     const c = canvas.getBoundingClientRect();
-    clearZone = { left: box.left - c.left - CLEAR_GAP, right: box.right - c.left + CLEAR_GAP, bottom: bottom - c.top + CLEAR_GAP };
+    // Wider at the sides: the softened outline curves in by about two SOFTEN widths at a wall.
+    const side = CLEAR_GAP + 2 * SOFTEN * COL;
+    clearZone = { left: box.left - c.left - side, right: box.right - c.left + side, bottom: bottom - c.top + CLEAR_GAP };
     return clearZone;
   }
 

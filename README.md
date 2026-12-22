@@ -109,6 +109,10 @@ It only steps in when the snow was the last thing you touched. If you've typed i
 
 The desktop app has a strip of snow along the bottom of the window. The browser version doesn't, so claude-snowroll draws its own. Slide **Snow on the ground** above Off to turn it on.
 
+| A snowball rolled along the ground | At 1000 px, with the text box kept clear |
+| --- | --- |
+| ![A snowball resting on the ground snow below the text box](docs/ground-ball.png) | ![Ground snow filling the screen around the text box](docs/ground-deep.png) |
+
 - It fills up slowly as snow settles on it in small clumps. How fast depends on the flake amount and build-up speed, just like the pile on the text box. Deeper settings take longer, roughly a minute and a half for every 80 px.
 - Low settings give you rolling drifts. The higher you go, the flatter it gets, until at the top of the slider it fills the screen, apart from a gap below the text box and its buttons (see Keep the text box clear above).
 - Move your mouse through it and you push the snow out of the way, like on the text box. It works at any depth: whatever is above your pointer gets shoved ahead and slides back down.
