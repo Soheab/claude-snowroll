@@ -84,6 +84,6 @@
     "message": "没有雪。请打开新对话并开启雪花按钮。"
   },
   "description": {
-    "message": "在 Chrome 和 Edge 中自定义 claude.ai 的降雪效果。"
+    "message": "自定义 claude.ai 的降雪效果：滚雪球、扔雪球，堆出更高的积雪，调节降雪，并添加地面积雪。"
   }
 }

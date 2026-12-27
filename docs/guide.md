@@ -1,4 +1,4 @@
-# claude-snowroll
+# Claude Snowroll guide: install and customize the snow on claude.ai
 
 The new chat page on claude.ai has snow. It falls, it settles on top of the text box, and you can roll it into snowballs with your mouse. claude-snowroll is a small Chrome/Edge extension that lets you play with how that snow behaves: bigger snowballs, taller piles, faster build-up, more or fewer flakes, and a layer of snow along the bottom of the page like the desktop app has.
 
@@ -8,15 +8,15 @@ The new chat page on claude.ai has snow. It falls, it settles on top of the text
 
 ## Installing it
 
-claude-snowroll isn't in the Chrome Web Store, so you load it into your browser yourself. It takes a couple of minutes and you only do it once.
+claude-snowroll isn't in the Chrome Web Store, so you load it into your browser yourself. It takes a couple of minutes and you only do it once. You need Chrome or Edge 111 or newer.
 
 ### 1. Get the files
 
 You need a copy of the extension on your computer, as a normal folder. Any of these works.
 
-**From the Releases page** (easiest): go to [Releases](https://github.com/Soheab/claude-snowroll/releases/latest) and download `claude-snowroll-<version>.zip` from the Assets list. Unzip it and you'll get a folder called `claude-snowroll` with just the extension in it.
+From the Releases page (easiest): go to [Releases](https://github.com/Soheab/claude-snowroll/releases/latest) and download `claude-snowroll-<version>.zip` from the Assets list. Unzip it and you'll get a folder called `claude-snowroll` with just the extension in it.
 
-**With Git**, if you have it:
+With Git, if you have it:
 
 ```
 git clone https://github.com/Soheab/claude-snowroll.git
@@ -24,21 +24,21 @@ git clone https://github.com/Soheab/claude-snowroll.git
 
 This makes a folder called `claude-snowroll` wherever you ran the command.
 
-**Straight from the code:** on the repository page, click the green **Code** button, then **Download ZIP**. Unzip it. You'll get a folder called `claude-snowroll-main`. You can rename it to `claude-snowroll` if you like; the name doesn't matter.
+Straight from the code: on the repository page, click the green Code button, then Download ZIP. Unzip it. You'll get a folder called `claude-snowroll-main`. You can rename it to `claude-snowroll` if you like; the name doesn't matter.
 
-Either way, put that folder somewhere it can stay, like your Documents. Chrome loads the extension straight from it, so if you move or delete the folder later, claude-snowroll stops working.
+Whichever you pick, put that folder somewhere it can stay, like your Documents. Chrome loads the extension straight from it, so if you move or delete the folder later, claude-snowroll stops working.
 
 The folder you want is the one that has `manifest.json` directly inside it, next to `hook.js`, `popup.html` and the rest. If you unzipped and see just one folder inside another, go one level in.
 
 ### 2. Turn on Developer mode
 
-Open `chrome://extensions` in the address bar (in Edge, `edge://extensions`). In the top right corner, switch on **Developer mode**. This only lets you load extensions from a folder; it doesn't change anything else.
+Open `chrome://extensions` in the address bar (in Edge, `edge://extensions`). In the top right corner, switch on Developer mode. This only lets you load extensions from a folder; it doesn't change anything else.
 
 <img src="install-1.png" alt="The extensions page with the Developer mode switch turned on" width="600">
 
 ### 3. Load the folder
 
-Click **Load unpacked**, which appears once Developer mode is on. Pick the `claude-snowroll` folder from step 1 and click **Select Folder**.
+Click Load unpacked, which appears once Developer mode is on. Pick the `claude-snowroll` folder from step 1 and click Select Folder.
 
 <img src="install-2.png" alt="Clicking Load unpacked and choosing the claude-snowroll folder" width="600">
 
@@ -52,7 +52,13 @@ Click the puzzle-piece icon next to the address bar and pin claude-snowroll, so 
 
 ### 5. Try it
 
-Go to claude.ai and open a new chat. If there's no snow, check that the snowflake button at the top of the page is switched on. Then click the claude-snowroll icon to open its settings. Changes show up straight away; no need to reload.
+Go to claude.ai and open a new chat. If you already had claude.ai open, refresh the tab first. Then click the claude-snowroll icon to open its settings. Changes show up straight away; no need to reload.
+
+### No snow on claude.ai?
+
+claude-snowroll changes Claude's own snow, so that has to be on first. Open a new chat and check that the snowflake button at the top of the page is switched on. If the snow is there but your settings do nothing, refresh the tab.
+
+If the popup says Claude's snow has changed, look for a newer version on the [Releases](https://github.com/Soheab/claude-snowroll/releases) page. If there isn't one yet, [open an issue](https://github.com/Soheab/claude-snowroll/issues).
 
 ### Updating
 
@@ -66,50 +72,51 @@ These pictures are simplified drawings of Chrome's pages, so yours may look a li
 
 <img src="popup-dark.png" alt="The claude-snowroll settings window in dark mode" width="280">
 
-It follows your system's light or dark mode.
+It follows your system's light or dark mode and your browser's language, if that's one of the nine it's translated into. Otherwise it's in English.
 
-A few buttons work on every slider:
+There are a few buttons next to the sliders and at the top:
 
-- The **dice** next to a slider picks a random value for just that one.
-- The **reset arrow** shows up once a slider isn't at its default. Click it to put that setting back.
-- **Randomise all** at the top shuffles every slider, plus the two snow switches. It leaves Use my settings and undo alone.
-- **Reset all** next to it puts those same sliders and switches back to Claude's defaults in one go. It's greyed out when there's nothing to reset.
-- **Use my settings** turns everything off at once without forgetting what you've set.
+- Dice: picks a random value for just that slider.
+- Reset arrow: shows up once a slider isn't at its default. Click it to put that setting back.
+- Randomise all: shuffles every slider, plus the "Falls apart at its biggest" and "Heavier snow builds it faster" switches. It leaves the other switches alone.
+- Reset all: puts those same sliders and switches back to Claude's defaults in one go. It's greyed out when there's nothing to reset.
+- Use my settings: switch this off to turn everything off at once without losing what you've set.
 
 ### Snowball
 
 These apply to the balls you roll on the text box, and to the ones on the floor.
 
-- **Collects per roll**: how much snow a ball picks up as it rolls. 100% is normal. At 0% a ball never grows.
-- **Starting size**: how wide a ball is when it first forms.
-- **Biggest size**: Claude stops balls at 65 px. You can go anywhere from 15 to 150.
-- **Falls apart at its biggest**: normally a ball crumbles once it hits that size. Switch this off and it just stops growing.
+- Collects per roll: how much snow a ball picks up as it rolls. 100% is normal. At 0% a ball on the text box never grows, and you can't roll new ones from the ground snow.
+- Starting size: how wide a ball is when it first forms.
+- Biggest size: Claude stops balls at 65 px. You can go anywhere from 15 to 150.
+- Falls apart at its biggest: normally a ball crumbles once it hits that size. Switch this off and it just stops growing.
 
 ### Pile
 
-- **Height**: how tall the snow on the text box can get, from 10% to 1000%. There's more on this further down.
-- **Build-up speed**: how quickly the pile fills back in after you've dug into it. 0 freezes it as it is.
-- **Snow on the ground**: a layer of snow along the bottom of the page, from a thin strip up to 1000 px, which is enough to bury the whole screen. Off by default. It has its own section below.
-- **Keep the text box clear of ground snow**: on by default. However deep the ground snow gets, it stays below the text box and the Project and model buttons under it, so you can still see and use them. Switch it off to let the snow bury those too.
-- **Heavier snow builds it faster**: on by default. The pile grows in step with the falling snow, so 200% flakes fills it twice as fast and 0% flakes stops it altogether. At 100% flakes it makes no difference.
-- **Undo snow with Ctrl+Z**: see below.
-- **Fill now** tops everything up at once. **Clear** wipes the snow and any snowballs.
+- Height: how tall the snow on the text box can get, from 10% to 1000%. There's more on this further down.
+- Build-up speed: how quickly the pile fills back in after you've dug into it. 0 freezes it as it is.
+- Snow on the ground: a layer of snow along the bottom of the page, from a thin strip up to 1000 px, which is enough to bury the whole screen. Off by default. It has its own section below.
+- Keep the text box clear of ground snow: on by default. However deep the ground snow gets, it stays below the text box and the Project and model buttons under it, so you can still see and use them. Switch it off to let the snow bury those too.
+- Heavier snow builds it faster: on by default. The pile grows in step with the falling snow, so 200% flakes fills it twice as fast and 0% flakes stops it altogether. At 100% flakes it makes no difference.
+- Undo snow with Ctrl+Z: see below.
+- Fill now: tops everything up at once.
+- Clear: wipes the snow and any snowballs.
 
 ### Falling snow
 
-- **Amount**, **Speed** and **Size** of the flakes. On their own these are just for looks, because Claude's flakes never actually land. With "Heavier snow builds it faster" on, Amount also decides how quickly the piles grow.
+- Amount, Speed and Size of the flakes. On their own these are just for looks, because Claude's flakes never actually land. With "Heavier snow builds it faster" on, Amount also decides how quickly the piles grow.
 
 Leave everything at its default and the snow behaves exactly as Claude ships it. The only thing claude-snowroll adds then is undo.
 
 ## Undo
 
-**Ctrl+Z** undoes your last touch to the snow and **Ctrl+Shift+Z** redoes it (Cmd on a Mac). Fill now and Clear can be undone too.
+Ctrl+Z undoes your last touch to the snow and Ctrl+Shift+Z redoes it (Cmd on a Mac). Fill now and Clear can be undone too.
 
 It only steps in when the snow was the last thing you touched. If you've typed in the message box since, Ctrl+Z undoes your typing like it always does. Search boxes and other text fields on the page are left alone. Undo covers the snow on the text box, not the floor.
 
 ## Snow on the ground
 
-The desktop app has a strip of snow along the bottom of the window. The browser version doesn't, so claude-snowroll draws its own. Slide **Snow on the ground** above Off to turn it on.
+The desktop app has a strip of snow along the bottom of the window. The browser version doesn't, so claude-snowroll draws its own. Drag the "Snow on the ground" slider above Off to turn it on.
 
 | A snowball rolled along the ground | At 1000 px, with the text box kept clear |
 | --- | --- |
@@ -147,8 +154,9 @@ None of Claude's code is in this folder. Claude's class names change with every 
 - `bridge.js` passes your settings and button presses between the extension and the page.
 - `settings.js` holds every default and range in one place.
 - `popup.html`, `popup.css` and `popup.js` are the settings window.
+- `_locales` has its text in every language.
 
-Every change claude-snowroll makes is wrapped so that if Claude's snow ever looks different from what it expects, claude-snowroll skips its part and Claude's snow carries on as normal. If that happens, the popup tells you claude-snowroll can't hook in any more. The field names to update are the first arguments to `watch()` in `hook.js`.
+Every change claude-snowroll makes is wrapped so that if Claude's snow ever looks different from what it expects, claude-snowroll skips its part and Claude's snow carries on as normal. If claude-snowroll can't find the snow at all any more, the popup tells you Claude's snow has changed. The field names to update are the first arguments to `watch()` in `hook.js`.
 
 ## Privacy and offline use
 
