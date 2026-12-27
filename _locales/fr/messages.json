@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "Mes réglages"
+  },
+  "randomAll": {
+    "message": "Tout aléatoire"
+  },
+  "resetAll": {
+    "message": "Tout réinitialiser"
+  },
+  "ball": {
+    "message": "Boule de neige"
+  },
+  "collect": {
+    "message": "Gain par tour"
+  },
+  "startSize": {
+    "message": "Taille initiale"
+  },
+  "maxBall": {
+    "message": "Taille maximale"
+  },
+  "fallApart": {
+    "message": "Éclater à la taille maximale"
+  },
+  "pile": {
+    "message": "Couche de neige"
+  },
+  "height": {
+    "message": "Hauteur"
+  },
+  "buildSpeed": {
+    "message": "Vitesse d’accumulation"
+  },
+  "ground": {
+    "message": "Neige au sol"
+  },
+  "clearBar": {
+    "message": "Dégager la zone de saisie"
+  },
+  "linkFlakes": {
+    "message": "Accumulation plus rapide quand il neige davantage"
+  },
+  "undo": {
+    "message": "Annuler avec Ctrl+Z"
+  },
+  "fill": {
+    "message": "Remplir"
+  },
+  "clear": {
+    "message": "Effacer"
+  },
+  "flakes": {
+    "message": "Chute de neige"
+  },
+  "amount": {
+    "message": "Quantité"
+  },
+  "speed": {
+    "message": "Vitesse"
+  },
+  "size": {
+    "message": "Taille"
+  },
+  "off": {
+    "message": "Désactivé"
+  },
+  "random": {
+    "message": "Valeur aléatoire"
+  },
+  "reset": {
+    "message": "Réinitialiser"
+  },
+  "defaults": {
+    "message": "Réglages par défaut déjà actifs"
+  },
+  "open": {
+    "message": "Ouvrez une nouvelle discussion sur claude.ai ou actualisez l’onglet."
+  },
+  "changed": {
+    "message": "La neige de Claude a changé. Vérifiez les mises à jour."
+  },
+  "missing": {
+    "message": "Pas de neige. Ouvrez une nouvelle discussion et activez le flocon."
+  },
+  "description": {
+    "message": "Personnalisez la neige sur claude.ai dans Chrome et Edge."
+  }
+}

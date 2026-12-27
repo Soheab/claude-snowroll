@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "Meus ajustes"
+  },
+  "randomAll": {
+    "message": "Tudo aleatório"
+  },
+  "resetAll": {
+    "message": "Restaurar tudo"
+  },
+  "ball": {
+    "message": "Bola de neve"
+  },
+  "collect": {
+    "message": "Ganho ao rolar"
+  },
+  "startSize": {
+    "message": "Tamanho inicial"
+  },
+  "maxBall": {
+    "message": "Tamanho máximo"
+  },
+  "fallApart": {
+    "message": "Desmanchar no tamanho máximo"
+  },
+  "pile": {
+    "message": "Camada de neve"
+  },
+  "height": {
+    "message": "Altura"
+  },
+  "buildSpeed": {
+    "message": "Acúmulo"
+  },
+  "ground": {
+    "message": "Neve no chão"
+  },
+  "clearBar": {
+    "message": "Manter a caixa de texto livre de neve"
+  },
+  "linkFlakes": {
+    "message": "Acumular mais rápido quando nevar mais"
+  },
+  "undo": {
+    "message": "Desfazer com Ctrl+Z"
+  },
+  "fill": {
+    "message": "Preencher"
+  },
+  "clear": {
+    "message": "Limpar"
+  },
+  "flakes": {
+    "message": "Neve caindo"
+  },
+  "amount": {
+    "message": "Quantidade"
+  },
+  "speed": {
+    "message": "Velocidade"
+  },
+  "size": {
+    "message": "Tamanho"
+  },
+  "off": {
+    "message": "Desligado"
+  },
+  "random": {
+    "message": "Valor aleatório"
+  },
+  "reset": {
+    "message": "Restaurar"
+  },
+  "defaults": {
+    "message": "Valores padrão já ativos"
+  },
+  "open": {
+    "message": "Abra uma nova conversa em claude.ai ou recarregue a guia."
+  },
+  "changed": {
+    "message": "A neve do Claude mudou. Verifique se há atualizações."
+  },
+  "missing": {
+    "message": "Sem neve. Abra uma nova conversa e ative o floco de neve."
+  },
+  "description": {
+    "message": "Personalize a neve do claude.ai no Chrome e no Edge."
+  }
+}

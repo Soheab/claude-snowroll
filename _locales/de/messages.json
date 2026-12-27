@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "Meine Einstellungen"
+  },
+  "randomAll": {
+    "message": "Alle zufällig"
+  },
+  "resetAll": {
+    "message": "Alle zurücksetzen"
+  },
+  "ball": {
+    "message": "Schneeball"
+  },
+  "collect": {
+    "message": "Zuwachs beim Rollen"
+  },
+  "startSize": {
+    "message": "Anfangsgröße"
+  },
+  "maxBall": {
+    "message": "Maximale Größe"
+  },
+  "fallApart": {
+    "message": "Bei maximaler Größe zerfallen"
+  },
+  "pile": {
+    "message": "Schneedecke"
+  },
+  "height": {
+    "message": "Höhe"
+  },
+  "buildSpeed": {
+    "message": "Wachstumstempo"
+  },
+  "ground": {
+    "message": "Schnee am Boden"
+  },
+  "clearBar": {
+    "message": "Eingabefeld von Bodenschnee freihalten"
+  },
+  "linkFlakes": {
+    "message": "Bei stärkerem Schneefall schneller wachsen"
+  },
+  "undo": {
+    "message": "Schnee mit Strg+Z rückgängig machen"
+  },
+  "fill": {
+    "message": "Jetzt füllen"
+  },
+  "clear": {
+    "message": "Leeren"
+  },
+  "flakes": {
+    "message": "Schneefall"
+  },
+  "amount": {
+    "message": "Menge"
+  },
+  "speed": {
+    "message": "Tempo"
+  },
+  "size": {
+    "message": "Größe"
+  },
+  "off": {
+    "message": "Aus"
+  },
+  "random": {
+    "message": "Zufallswert"
+  },
+  "reset": {
+    "message": "Zurücksetzen"
+  },
+  "defaults": {
+    "message": "Standardwerte bereits aktiv"
+  },
+  "open": {
+    "message": "Öffne einen neuen Chat auf claude.ai oder lade den Tab neu."
+  },
+  "changed": {
+    "message": "Claude hat den Schnee geändert. Suche nach einem Update."
+  },
+  "missing": {
+    "message": "Kein Schnee. Öffne einen neuen Chat und aktiviere die Schneeflocke."
+  },
+  "description": {
+    "message": "Passe den Schnee auf claude.ai in Chrome und Edge an."
+  }
+}

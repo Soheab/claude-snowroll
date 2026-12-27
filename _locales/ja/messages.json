@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "設定を適用"
+  },
+  "randomAll": {
+    "message": "すべてランダム"
+  },
+  "resetAll": {
+    "message": "すべてリセット"
+  },
+  "ball": {
+    "message": "雪玉"
+  },
+  "collect": {
+    "message": "転がすときの増加量"
+  },
+  "startSize": {
+    "message": "最初の大きさ"
+  },
+  "maxBall": {
+    "message": "最大サイズ"
+  },
+  "fallApart": {
+    "message": "最大サイズで崩れる"
+  },
+  "pile": {
+    "message": "積雪"
+  },
+  "height": {
+    "message": "高さ"
+  },
+  "buildSpeed": {
+    "message": "積もる速さ"
+  },
+  "ground": {
+    "message": "地面の雪"
+  },
+  "clearBar": {
+    "message": "地面の雪で入力欄を隠さない"
+  },
+  "linkFlakes": {
+    "message": "降雪量に合わせて積もる速度を上げる"
+  },
+  "undo": {
+    "message": "Ctrl+Z で雪の操作を取り消す"
+  },
+  "fill": {
+    "message": "今すぐ積もらせる"
+  },
+  "clear": {
+    "message": "消去"
+  },
+  "flakes": {
+    "message": "降雪"
+  },
+  "amount": {
+    "message": "量"
+  },
+  "speed": {
+    "message": "速さ"
+  },
+  "size": {
+    "message": "大きさ"
+  },
+  "off": {
+    "message": "オフ"
+  },
+  "random": {
+    "message": "ランダムな値"
+  },
+  "reset": {
+    "message": "リセット"
+  },
+  "defaults": {
+    "message": "すでに初期設定です"
+  },
+  "open": {
+    "message": "claude.ai で新しいチャットを開くか、タブを再読み込みしてください。"
+  },
+  "changed": {
+    "message": "Claude の雪の仕様が変わりました。更新を確認してください。"
+  },
+  "missing": {
+    "message": "雪がありません。新しいチャットで雪の結晶ボタンをオンにしてください。"
+  },
+  "description": {
+    "message": "Chrome と Edge で claude.ai の雪をカスタマイズ。"
+  }
+}

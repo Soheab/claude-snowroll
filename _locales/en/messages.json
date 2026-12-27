@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "Use my settings"
+  },
+  "randomAll": {
+    "message": "Randomise all"
+  },
+  "resetAll": {
+    "message": "Reset all"
+  },
+  "ball": {
+    "message": "Snowball"
+  },
+  "collect": {
+    "message": "Collects per roll"
+  },
+  "startSize": {
+    "message": "Starting size"
+  },
+  "maxBall": {
+    "message": "Biggest size"
+  },
+  "fallApart": {
+    "message": "Falls apart at its biggest"
+  },
+  "pile": {
+    "message": "Pile"
+  },
+  "height": {
+    "message": "Height"
+  },
+  "buildSpeed": {
+    "message": "Build-up speed"
+  },
+  "ground": {
+    "message": "Snow on the ground"
+  },
+  "clearBar": {
+    "message": "Keep the text box clear of ground snow"
+  },
+  "linkFlakes": {
+    "message": "Heavier snow builds it faster"
+  },
+  "undo": {
+    "message": "Undo snow with Ctrl+Z"
+  },
+  "fill": {
+    "message": "Fill now"
+  },
+  "clear": {
+    "message": "Clear"
+  },
+  "flakes": {
+    "message": "Falling snow"
+  },
+  "amount": {
+    "message": "Amount"
+  },
+  "speed": {
+    "message": "Speed"
+  },
+  "size": {
+    "message": "Size"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "random": {
+    "message": "Random value"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "defaults": {
+    "message": "Already at defaults"
+  },
+  "open": {
+    "message": "Open a new chat on claude.ai or refresh the existing tab."
+  },
+  "changed": {
+    "message": "Claude’s snow has changed. Check for a Snowroll update."
+  },
+  "missing": {
+    "message": "No snow here. Open a new chat and enable the snowflake button."
+  },
+  "description": {
+    "message": "Customize Claude’s built-in snow effect on claude.ai in Chrome and Edge."
+  }
+}

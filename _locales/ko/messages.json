@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "내 설정 적용"
+  },
+  "randomAll": {
+    "message": "모두 무작위로"
+  },
+  "resetAll": {
+    "message": "모두 초기화"
+  },
+  "ball": {
+    "message": "눈덩이"
+  },
+  "collect": {
+    "message": "굴릴 때 증가량"
+  },
+  "startSize": {
+    "message": "시작 크기"
+  },
+  "maxBall": {
+    "message": "최대 크기"
+  },
+  "fallApart": {
+    "message": "최대 크기에서 부서짐"
+  },
+  "pile": {
+    "message": "쌓인 눈"
+  },
+  "height": {
+    "message": "높이"
+  },
+  "buildSpeed": {
+    "message": "쌓이는 속도"
+  },
+  "ground": {
+    "message": "바닥의 눈"
+  },
+  "clearBar": {
+    "message": "눈이 입력창을 가리지 않게 하기"
+  },
+  "linkFlakes": {
+    "message": "눈이 많이 올수록 더 빨리 쌓기"
+  },
+  "undo": {
+    "message": "Ctrl+Z로 눈 조작 취소"
+  },
+  "fill": {
+    "message": "지금 채우기"
+  },
+  "clear": {
+    "message": "지우기"
+  },
+  "flakes": {
+    "message": "내리는 눈"
+  },
+  "amount": {
+    "message": "양"
+  },
+  "speed": {
+    "message": "속도"
+  },
+  "size": {
+    "message": "크기"
+  },
+  "off": {
+    "message": "꺼짐"
+  },
+  "random": {
+    "message": "무작위 값"
+  },
+  "reset": {
+    "message": "초기화"
+  },
+  "defaults": {
+    "message": "이미 기본값입니다"
+  },
+  "open": {
+    "message": "claude.ai에서 새 채팅을 열거나 탭을 새로고침하세요."
+  },
+  "changed": {
+    "message": "Claude의 눈 효과가 변경되었습니다. 업데이트를 확인하세요."
+  },
+  "missing": {
+    "message": "눈이 없습니다. 새 채팅에서 눈송이 버튼을 켜세요."
+  },
+  "description": {
+    "message": "Chrome과 Edge에서 claude.ai의 눈 효과를 바꿔 보세요."
+  }
+}

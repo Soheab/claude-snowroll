@@ -187,3 +187,7 @@ button.accent:hover { background: var(--accent-hover); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Allow longer translations to wrap. */
+.titlebar, .commands { flex-wrap: wrap; }
+[data-i18n] { overflow-wrap: anywhere; }

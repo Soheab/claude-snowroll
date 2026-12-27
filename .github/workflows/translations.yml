@@ -1,0 +1,21 @@
+name: Check translations
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/check-i18n.py
+      - name: Flag translations needing review
+        run: |
+          for file in docs/i18n/README.*.md; do
+            last=$(git log -1 --format=%H -- "$file")
+            if ! git diff --quiet "$last" HEAD -- README.md; then
+              echo "::warning file=$file::English README changed since this translation was last edited."
+            fi
+          done

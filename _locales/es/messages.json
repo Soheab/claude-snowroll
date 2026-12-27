@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "Mis ajustes"
+  },
+  "randomAll": {
+    "message": "Aleatorizar todo"
+  },
+  "resetAll": {
+    "message": "Restablecer todo"
+  },
+  "ball": {
+    "message": "Bola de nieve"
+  },
+  "collect": {
+    "message": "Crecimiento al rodar"
+  },
+  "startSize": {
+    "message": "Tamaño inicial"
+  },
+  "maxBall": {
+    "message": "Tamaño máximo"
+  },
+  "fallApart": {
+    "message": "Deshacerse al alcanzar el máximo"
+  },
+  "pile": {
+    "message": "Capa de nieve"
+  },
+  "height": {
+    "message": "Altura"
+  },
+  "buildSpeed": {
+    "message": "Acumulación"
+  },
+  "ground": {
+    "message": "Nieve en el suelo"
+  },
+  "clearBar": {
+    "message": "Mantener despejado el cuadro de texto"
+  },
+  "linkFlakes": {
+    "message": "Acumular más rápido si nieva más"
+  },
+  "undo": {
+    "message": "Deshacer con Ctrl+Z"
+  },
+  "fill": {
+    "message": "Llenar ahora"
+  },
+  "clear": {
+    "message": "Borrar"
+  },
+  "flakes": {
+    "message": "Nevada"
+  },
+  "amount": {
+    "message": "Cantidad"
+  },
+  "speed": {
+    "message": "Velocidad"
+  },
+  "size": {
+    "message": "Tamaño"
+  },
+  "off": {
+    "message": "Desactivado"
+  },
+  "random": {
+    "message": "Valor aleatorio"
+  },
+  "reset": {
+    "message": "Restablecer"
+  },
+  "defaults": {
+    "message": "Ya se usan los valores predeterminados"
+  },
+  "open": {
+    "message": "Abre un chat nuevo en claude.ai o recarga la pestaña."
+  },
+  "changed": {
+    "message": "La nieve de Claude ha cambiado. Busca actualizaciones."
+  },
+  "missing": {
+    "message": "No hay nieve. Abre un chat nuevo y activa el copo de nieve."
+  },
+  "description": {
+    "message": "Personaliza la nieve de claude.ai en Chrome y Edge."
+  }
+}

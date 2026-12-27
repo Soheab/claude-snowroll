@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "应用我的设置"
+  },
+  "randomAll": {
+    "message": "全部随机"
+  },
+  "resetAll": {
+    "message": "全部重置"
+  },
+  "ball": {
+    "message": "雪球"
+  },
+  "collect": {
+    "message": "滚动时的增长量"
+  },
+  "startSize": {
+    "message": "初始大小"
+  },
+  "maxBall": {
+    "message": "最大尺寸"
+  },
+  "fallApart": {
+    "message": "达到最大尺寸时碎裂"
+  },
+  "pile": {
+    "message": "积雪"
+  },
+  "height": {
+    "message": "高度"
+  },
+  "buildSpeed": {
+    "message": "堆积速度"
+  },
+  "ground": {
+    "message": "地面积雪"
+  },
+  "clearBar": {
+    "message": "避免地面积雪遮挡输入框"
+  },
+  "linkFlakes": {
+    "message": "雪越大，积雪越快"
+  },
+  "undo": {
+    "message": "用 Ctrl+Z 撤销对雪的操作"
+  },
+  "fill": {
+    "message": "立即填满"
+  },
+  "clear": {
+    "message": "清除"
+  },
+  "flakes": {
+    "message": "降雪"
+  },
+  "amount": {
+    "message": "数量"
+  },
+  "speed": {
+    "message": "速度"
+  },
+  "size": {
+    "message": "大小"
+  },
+  "off": {
+    "message": "关闭"
+  },
+  "random": {
+    "message": "随机值"
+  },
+  "reset": {
+    "message": "重置"
+  },
+  "defaults": {
+    "message": "已是默认设置"
+  },
+  "open": {
+    "message": "请在 claude.ai 打开新对话或刷新当前标签页。"
+  },
+  "changed": {
+    "message": "Claude 的降雪效果已更改，请检查更新。"
+  },
+  "missing": {
+    "message": "没有雪。请打开新对话并开启雪花按钮。"
+  },
+  "description": {
+    "message": "在 Chrome 和 Edge 中自定义 claude.ai 的降雪效果。"
+  }
+}

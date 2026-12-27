@@ -1,6 +1,12 @@
 "use strict";
 (async () => {
   const $ = (selector) => document.querySelector(selector);
+  const msg = (key) => chrome.i18n.getMessage(key);
+  document.documentElement.lang = chrome.i18n.getUILanguage();
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = msg(element.dataset.i18n);
+  }
+  $("#ground").dataset.zero = msg("off");
   const inputs = [...document.querySelectorAll("[data-key]")];
   const { defaults } = SnowSettings;
   let settings = await SnowSettings.load();
@@ -38,13 +44,13 @@
   for (const input of inputs) {
     if (input.type !== "range") continue;
     const key = input.dataset.key;
-    const name = document.querySelector(`label[for="${input.id}"]`).textContent.toLowerCase();
+    const name = document.querySelector(`label[for="${input.id}"]`).textContent;
     const output = input.parentElement.querySelector("output");
 
-    const dice = iconButton("dice", DICE_ICON, `Randomise ${name}`, "Random value");
+    const dice = iconButton("dice", DICE_ICON, `${msg("random")}: ${name}`, msg("random"));
     dice.addEventListener("click", () => change({ ...settings, [key]: randomFor(input) }));
 
-    const reset = iconButton("reset", RESET_ICON, `Reset ${name}`, `Reset to ${text(input, defaults[key])}`);
+    const reset = iconButton("reset", RESET_ICON, `${msg("reset")}: ${name}`, `${msg("reset")}: ${text(input, defaults[key])}`);
     reset.addEventListener("click", () => {
       change({ ...settings, [key]: defaults[key] });
       input.focus(); // the button hides itself, so don't leave focus on it
@@ -88,7 +94,7 @@
     }
     const resetAll = $("#resetAll");
     resetAll.setAttribute("aria-disabled", String(atDefaults()));
-    resetAll.title = atDefaults() ? "Everything is at Claude’s defaults" : "Put every slider and switch back to Claude’s defaults";
+    resetAll.title = atDefaults() ? msg("defaults") : msg("resetAll");
   }
   function change(next) {
     settings = SnowSettings.clean(next);
@@ -112,9 +118,9 @@
   async function refresh(type = "status") {
     const status = await send(type);
     let note = "";
-    if (!status) note = "Open a new chat on claude.ai to use this. If it’s already open, refresh the tab.";
-    else if (!status.found && status.snow) note = "Claude’s snow has changed and claude-snowroll can’t hook into it any more.";
-    else if (!status.found) note = "No snow on this page. Open a new chat and check the snowflake button at the top is on.";
+    if (!status) note = msg("open");
+    else if (!status.found && status.snow) note = msg("changed");
+    else if (!status.found) note = msg("missing");
     $("#notice").textContent = note;
     $("#notice").hidden = !note;
   }

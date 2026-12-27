@@ -1,0 +1,89 @@
+{
+  "enabled": {
+    "message": "Mijn instellingen"
+  },
+  "randomAll": {
+    "message": "Alles willekeurig"
+  },
+  "resetAll": {
+    "message": "Alles herstellen"
+  },
+  "ball": {
+    "message": "Sneeuwbal"
+  },
+  "collect": {
+    "message": "Groei per rol"
+  },
+  "startSize": {
+    "message": "Begingrootte"
+  },
+  "maxBall": {
+    "message": "Maximale grootte"
+  },
+  "fallApart": {
+    "message": "Valt uiteen bij maximale grootte"
+  },
+  "pile": {
+    "message": "Sneeuwlaag"
+  },
+  "height": {
+    "message": "Hoogte"
+  },
+  "buildSpeed": {
+    "message": "Groeisnelheid"
+  },
+  "ground": {
+    "message": "Sneeuw op de grond"
+  },
+  "clearBar": {
+    "message": "Houd het tekstvak vrij van sneeuw op de grond"
+  },
+  "linkFlakes": {
+    "message": "Snellere groei bij hevige sneeuwval"
+  },
+  "undo": {
+    "message": "Sneeuw ongedaan maken met Ctrl+Z"
+  },
+  "fill": {
+    "message": "Nu vullen"
+  },
+  "clear": {
+    "message": "Wissen"
+  },
+  "flakes": {
+    "message": "Sneeuwval"
+  },
+  "amount": {
+    "message": "Hoeveelheid"
+  },
+  "speed": {
+    "message": "Snelheid"
+  },
+  "size": {
+    "message": "Grootte"
+  },
+  "off": {
+    "message": "Uit"
+  },
+  "random": {
+    "message": "Willekeurige waarde"
+  },
+  "reset": {
+    "message": "Herstellen"
+  },
+  "defaults": {
+    "message": "Standaardwaarden al ingesteld"
+  },
+  "open": {
+    "message": "Open een nieuwe chat op claude.ai of vernieuw het tabblad."
+  },
+  "changed": {
+    "message": "Claude heeft het sneeuweffect gewijzigd. Controleer of er een update is."
+  },
+  "missing": {
+    "message": "Geen sneeuw. Open een nieuwe chat en schakel het sneeuwvlokje in."
+  },
+  "description": {
+    "message": "Pas de sneeuw op claude.ai aan in Chrome en Edge."
+  }
+}
