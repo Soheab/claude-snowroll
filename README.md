@@ -1,4 +1,4 @@
-# Claude Snowroll: snow effect extension for claude.ai (Chrome & Edge)
+# Claude Snowroll: snow effect extension for claude.ai (Chrome & Edge) 
 
 English · [Nederlands](docs/i18n/README.nl.md) · [Deutsch](docs/i18n/README.de.md) · [Français](docs/i18n/README.fr.md) · [Español](docs/i18n/README.es.md) · [Português (Brasil)](docs/i18n/README.pt-BR.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [简体中文](docs/i18n/README.zh-CN.md)
 
